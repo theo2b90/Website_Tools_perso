@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-11-29T13:47:51.302Z",
+  "exportedAt": "2026-11-29T14:04:14.537Z",
   "perfumes": [
     {
       "id": 1795959032369,
@@ -91,6 +91,116 @@
       "rating": 5,
       "isDupe": true,
       "inspiredBy": "Angel's share"
+    },
+    {
+      "id": 1795960218889,
+      "name": "Sharaf Divine",
+      "brand": "Zimaya",
+      "types": [
+        "Oriental",
+        "Fruite",
+        "Gourmand"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Zimaya/Sharaf-Divine-117356.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Sharaf Divine sent la framboise, le cognac et la vanille. Une odeur sucrée, fruitée et liquoreuse, avec une pointe de cannelle.",
+      "occasion": "Soirée, Sorties",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Angels' Share Paradis"
+    },
+    {
+      "id": 1795960657374,
+      "name": "Infini Rose",
+      "brand": "Maison Alhambra",
+      "types": [
+        "Floral",
+        "Ambre",
+        "Epice"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Maison-Alhambra/Infini-Rose-83513.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "automne"
+      ],
+      "description": "Infini Rose sent la rose fraîche et poivrée sur un fond de vanille. Une odeur florale lumineuse, un peu sucrée.",
+      "occasion": "Quotidien, Soirée",
+      "longevity": "medium",
+      "rating": 3,
+      "isDupe": true,
+      "inspiredBy": "Atomic Rose"
+    },
+    {
+      "id": 1795960781986,
+      "name": "Vintage Radio",
+      "brand": "Lattafa",
+      "types": [
+        "Boise",
+        "Fruite",
+        "Aromatique"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Lattafa-Perfumes/Vintage-Radio-89454.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Vintage Radio sent la prune confite et la lavande sur un fond de bois crémeux. Une odeur fruitée, boisée et douce.",
+      "occasion": "Quotidien, Soirée",
+      "longevity": "long",
+      "rating": 4,
+      "isDupe": true,
+      "inspiredBy": "Paragon d'Initio"
+    },
+    {
+      "id": 1795960921095,
+      "name": "Quorum",
+      "brand": "Antonio Puig",
+      "types": [
+        "Boise",
+        "Aromatique",
+        "Cuir"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Antonio-Puig/Quorum-3825.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Quorum sent les herbes, le cuir et le tabac. Une odeur sèche, virile et très marquée, typique des années 80.",
+      "occasion": "Quotidien, Affirmé",
+      "longevity": "medium",
+      "rating": 3,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795961041482,
+      "name": "Sauvage Elixir",
+      "brand": "Dior",
+      "types": [
+        "Aromatique",
+        "Epice",
+        "Boise"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Dior/Sauvage-Elixir-68415.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Sauvage Elixir sent les épices, la lavande et la réglisse sur un fond boisé. Une odeur dense, chaude et épicée, bien plus profonde que le Sauvage classique.",
+      "occasion": "Soirée, Sorties",
+      "longevity": "medium",
+      "rating": 4,
+      "isDupe": true,
+      "inspiredBy": ""
     }
   ],
   "perfumeTypes": [
