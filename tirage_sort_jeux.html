@@ -356,6 +356,21 @@
                                 <button class="btn-secondary" id="resetLocalBtn" type="button">Recharger depuis fichier</button>
                         </div>
                         <details class="github-import">
+                                <summary>Ajouter une catégorie</summary>
+                                <label for="newCategoryName">Nom de la catégorie</label>
+                                <input class="search-input" id="newCategoryName" placeholder="Ex. RPG > Stratégie">
+                                <label for="newCategoryType">Type de catégorie</label>
+                                <select class="manage-select" id="newCategoryType">
+                                        <option value="main">Jeux principaux</option>
+                                        <option value="indie">Jeux indés</option>
+                                        <option value="completed">Jeux terminés (hors tirage)</option>
+                                </select>
+                                <p>« Déplacer vers Terminé » utilise la première catégorie de jeux terminés.</p>
+                                <div class="manage-actions">
+                                        <button class="btn-secondary" id="addCategoryBtn" type="button">Créer la catégorie</button>
+                                </div>
+                        </details>
+                        <details class="github-import">
                                 <summary>Publier ou importer sur GitHub</summary>
                                 <p>Le fichier sera remplacé sur la branche indiquée. Utilise un jeton GitHub limité à ce dépôt avec l'autorisation Contents en lecture et écriture.</p>
                                 <div class="manage-actions">
@@ -453,8 +468,8 @@ function buildGamesFromModel() {
         }
 }
 
-function saveLocalModel() {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(dataModel));
+function saveLocalModel(model = dataModel) {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(model));
 }
 
 function getCategoryById(categoryId) {
@@ -594,6 +609,55 @@ function initManagePanel() {
         updateManageGamesList();
 }
 
+function addCategory() {
+        const input = document.getElementById('newCategoryName');
+        const type = document.getElementById('newCategoryType').value;
+        const label = input.value.trim();
+
+        if (dataModel.categories.length === 0) {
+                showManageStatus('Charge d’abord la bibliothèque avant d’ajouter une catégorie.', true);
+                return;
+        }
+        if (!label || !['main', 'indie', 'completed'].includes(type)) {
+                showManageStatus('Renseigne un nom et un type de catégorie.', true);
+                return;
+        }
+        if (dataModel.categories.some(category => normalizeName(category.label) === normalizeName(label))) {
+                showManageStatus('Une catégorie porte déjà ce nom.', true);
+                return;
+        }
+
+        const baseId = label.normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'categorie';
+        let id = baseId;
+        let suffix = 2;
+        while (getCategoryById(id)) {
+                id = `${baseId}-${suffix++}`;
+        }
+
+        const model = {
+                ...dataModel,
+                categories: [...dataModel.categories, { id, label, type, games: [] }]
+        };
+        try {
+                saveLocalModel(model);
+        } catch (error) {
+                console.error(error);
+                showManageStatus('Impossible d’enregistrer la catégorie dans ce navigateur.', true);
+                return;
+        }
+
+        dataModel = model;
+        refreshAllFromModel();
+        document.getElementById('manageCategory').value = id;
+        updateManageGamesList();
+        input.value = '';
+        showManageStatus('Catégorie créée dans ce navigateur. Publie la bibliothèque pour la partager sur GitHub.', false);
+}
+
 function addGameToCategory() {
         const select = document.getElementById('manageCategory');
         const input = document.getElementById('manageGameInput');
@@ -663,7 +727,7 @@ function moveGameToCompleted() {
                 return;
         }
 
-        if (sourceCategory.id === completedCategory.id) {
+        if (sourceCategory.type === 'completed') {
                 showManageStatus('Le jeu est déjà dans Terminé ; Completionniste.', true);
                 return;
         }
@@ -683,7 +747,7 @@ function moveGameToCompleted() {
         saveLocalModel();
         refreshAllFromModel();
         input.value = '';
-        showManageStatus('Jeu déplacé vers Terminé ; Completionniste.', false);
+        showManageStatus(`Jeu déplacé vers ${completedCategory.label}.`, false);
 }
 
 function exportCurrentJson() {
@@ -846,6 +910,7 @@ async function resetFromFile() {
 
 function bindManageActions() {
         const addBtn = document.getElementById('addGameBtn');
+        const addCategoryBtn = document.getElementById('addCategoryBtn');
         const deleteBtn = document.getElementById('deleteGameBtn');
         const moveBtn = document.getElementById('markCompletedBtn');
         const exportBtn = document.getElementById('exportJsonBtn');
@@ -856,6 +921,9 @@ function bindManageActions() {
 
         if (addBtn) {
                 addBtn.onclick = addGameToCategory;
+        }
+        if (addCategoryBtn) {
+                addCategoryBtn.onclick = addCategory;
         }
         if (deleteBtn) {
                 deleteBtn.onclick = deleteGameFromCategory;
