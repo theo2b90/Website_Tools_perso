@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-11-29T14:21:40.262Z",
+  "exportedAt": "2026-11-29T14:36:43.794Z",
   "perfumes": [
     {
       "id": 1795959032369,
@@ -346,6 +346,116 @@
       "isDupe": false,
       "inspiredBy": "",
       "type": ""
+    },
+    {
+      "id": 1795962276426,
+      "name": "Météore",
+      "brand": "Louis Vuitton",
+      "types": [
+        "Epice",
+        "Boise",
+        "Agrumes"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Louis-Vuitton/Meteore-62251.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Météore sent la mandarine et le poivre sur un fond de vétiver. Une odeur fraîche, propre et légèrement épicée.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795962383514,
+      "name": "Lost Cherry",
+      "brand": "Tom Ford",
+      "types": [
+        "Fruite",
+        "Gourmand",
+        "Ambre"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Tom-Ford/Lost-Cherry-51411.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Lost Cherry sent la cerise à l'alcool et l'amande amère. Une odeur sucrée, gourmande et un peu bonbon",
+      "occasion": "Soirée, Rendez-vous",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795962543206,
+      "name": "Acqua di sale",
+      "brand": "Porfumum Roma",
+      "types": [
+        "Aquatique",
+        "Aromatique"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Profumum-Roma/Acqua-di-Sale-3886.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Acqua di Sale sent la mer, le sel et les algues sur un fond de cèdre. Une odeur marine réaliste, fraîche et un peu crémeuse.",
+      "occasion": "Quotidien",
+      "longevity": "medium",
+      "rating": 5,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795962706401,
+      "name": "Musk 12",
+      "brand": "Kayali",
+      "types": [
+        "Musque",
+        "Floral",
+        "Doux"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Kayali-Fragrances/Musk-12-52615.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne",
+        "hiver"
+      ],
+      "description": "Musk 12 sent le musc propre avec des fleurs légères et un fond de vanille. Une odeur douce, propre et crémeuse, comme du linge frais.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "medium",
+      "rating": 5,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795962978028,
+      "name": "Solid",
+      "brand": "Arabian oud",
+      "types": [
+        "Gourmand",
+        "Musque"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Arabian-Oud/Solid-21709.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Solid sent le caramel et la fleur d'oranger sur un fond de vanille et de musc. Une odeur très sucrée, poudrée et gourmande.",
+      "occasion": "Rendez-vous, Sorties",
+      "longevity": "long",
+      "rating": 5,
+      "isDupe": true,
+      "inspiredBy": ""
     }
   ],
   "perfumeTypes": [
@@ -365,7 +475,9 @@
     "Poudre",
     "Oriental",
     "Epice",
-    "Tabac"
+    "Tabac",
+    "Agrumes",
+    "Doux"
   ],
   "uiPreferences": {
     "isFormOpen": true
