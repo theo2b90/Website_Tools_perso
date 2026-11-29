@@ -883,6 +883,32 @@
           <select id="typeFilter">
             <option value="all">Tous les types</option>
           </select>
+          <label class="filter-label" for="occasionFilter"
+            >Filtrer par occasion :</label
+          >
+          <select id="occasionFilter">
+            <option value="all">Toutes les occasions</option>
+          </select>
+          <label class="filter-label" for="longevityFilter"
+            >Filtrer par tenue :</label
+          >
+          <select id="longevityFilter">
+            <option value="all">Toutes les tenues</option>
+            <option value="short">Courte</option>
+            <option value="medium">Moyenne</option>
+            <option value="long">Longue</option>
+          </select>
+          <label class="filter-label" for="ratingFilter"
+            >Filtrer par avis :</label
+          >
+          <select id="ratingFilter">
+            <option value="all">Toutes les notes</option>
+            <option value="1">1 / 5</option>
+            <option value="2">2 / 5</option>
+            <option value="3">3 / 5</option>
+            <option value="4">4 / 5</option>
+            <option value="5">5 / 5</option>
+          </select>
           <div id="resultCount" class="stats-pill">0 parfum</div>
         </div>
       </div>
@@ -1004,6 +1030,9 @@
         JSON.parse(localStorage.getItem("perfumeUiPreferences")) || {};
       let selectedSeasonFilter = "all";
       let selectedTypeFilter = "all";
+      let selectedOccasionFilter = "all";
+      let selectedLongevityFilter = "all";
+      let selectedRatingFilter = "all";
       let selectedTypesDraft = [];
       let editingPerfumeId = null;
 
@@ -1203,6 +1232,31 @@
       function updateFilterOptionCounts() {
         const seasonFilter = document.getElementById("seasonFilter");
         const typeFilter = document.getElementById("typeFilter");
+        const occasionFilter = document.getElementById("occasionFilter");
+        const selectedOccasion = occasionFilter.value;
+        const occasions = Array.from(
+          new Set(
+            perfumes
+              .map((perfume) =>
+                typeof perfume.occasion === "string" ? perfume.occasion.trim() : "",
+              )
+              .filter(Boolean),
+          ),
+        ).sort((a, b) => a.localeCompare(b, "fr"));
+        occasionFilter.innerHTML =
+          '<option value="all">Toutes les occasions</option>';
+        occasions.forEach((occasion) => {
+          const option = document.createElement("option");
+          option.value = occasion;
+          option.textContent = occasion;
+          occasionFilter.appendChild(option);
+        });
+        if (occasions.includes(selectedOccasion)) {
+          occasionFilter.value = selectedOccasion;
+        } else {
+          occasionFilter.value = "all";
+          selectedOccasionFilter = "all";
+        }
 
         const perfumesMatchingSeason =
           selectedSeasonFilter === "all"
@@ -1564,24 +1618,34 @@
             selectedTypeFilter === "all" ||
             (Array.isArray(perfume.types) &&
               perfume.types.includes(selectedTypeFilter));
-          return matchesSeason && matchesType;
+          const matchesOccasion =
+            selectedOccasionFilter === "all" ||
+            (typeof perfume.occasion === "string" &&
+              perfume.occasion.trim() === selectedOccasionFilter);
+          const matchesLongevity =
+            selectedLongevityFilter === "all" ||
+            perfume.longevity === selectedLongevityFilter;
+          const matchesRating =
+            selectedRatingFilter === "all" ||
+            String(perfume.rating) === selectedRatingFilter;
+          return (
+            matchesSeason &&
+            matchesType &&
+            matchesOccasion &&
+            matchesLongevity &&
+            matchesRating
+          );
         });
 
         resultCount.textContent = `${filteredPerfumes.length} parfum${filteredPerfumes.length > 1 ? "s" : ""}`;
 
         if (filteredPerfumes.length === 0) {
           container.innerHTML = "";
-          if (selectedSeasonFilter === "all" && selectedTypeFilter === "all") {
+          if (perfumes.length === 0) {
             emptyState.textContent = "Aucun parfum ajouté pour le moment";
-          } else if (
-            selectedSeasonFilter !== "all" &&
-            selectedTypeFilter !== "all"
-          ) {
-            emptyState.textContent = `Aucun parfum pour ${capitalizeSeason(selectedSeasonFilter)} et le type ${selectedTypeFilter}`;
-          } else if (selectedSeasonFilter !== "all") {
-            emptyState.textContent = `Aucun parfum pour la saison ${capitalizeSeason(selectedSeasonFilter)}`;
           } else {
-            emptyState.textContent = `Aucun parfum pour le type ${selectedTypeFilter}`;
+            emptyState.textContent =
+              "Aucun parfum ne correspond aux filtres sélectionnés";
           }
           emptyState.style.display = "block";
           return;
@@ -1659,6 +1723,21 @@
 
       document.getElementById("typeFilter").addEventListener("change", (e) => {
         selectedTypeFilter = e.target.value;
+        renderPerfumes();
+      });
+
+      document.getElementById("occasionFilter").addEventListener("change", (e) => {
+        selectedOccasionFilter = e.target.value;
+        renderPerfumes();
+      });
+
+      document.getElementById("longevityFilter").addEventListener("change", (e) => {
+        selectedLongevityFilter = e.target.value;
+        renderPerfumes();
+      });
+
+      document.getElementById("ratingFilter").addEventListener("change", (e) => {
+        selectedRatingFilter = e.target.value;
         renderPerfumes();
       });
 
