@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-11-29T14:36:43.794Z",
+  "exportedAt": "2026-11-29T14:57:30.461Z",
   "perfumes": [
     {
       "id": 1795959032369,
@@ -247,7 +247,7 @@
         "automne",
         "hiver"
       ],
-      "description": "Royal Blend sent le cognac, la cannelle et la vanille. Une odeur sucrée, chaude et liquoreuse, comme une pâtisserie au cognac.",
+      "description": "Royal Blend && orwells : sent le cognac, la cannelle et la vanille. Une odeur sucrée, chaude et liquoreuse, comme une pâtisserie au cognac.",
       "occasion": "Soirée, Rendez-vous",
       "longevity": "long",
       "rating": 5,
@@ -450,12 +450,124 @@
         "automne",
         "hiver"
       ],
-      "description": "Solid sent le caramel et la fleur d'oranger sur un fond de vanille et de musc. Une odeur très sucrée, poudrée et gourmande.",
+      "description": "Orwells : Solid sent le caramel et la fleur d'oranger sur un fond de vanille et de musc. Une odeur très sucrée, poudrée et gourmande.",
       "occasion": "Rendez-vous, Sorties",
       "longevity": "long",
       "rating": 5,
       "isDupe": true,
       "inspiredBy": ""
+    },
+    {
+      "id": 1795963629329,
+      "name": "Philosykos",
+      "brand": "Diptyque",
+      "types": [
+        "Vert",
+        "Boise",
+        "Aromatique"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Diptyque/Philosykos-Eau-de-Parfum-3865.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Philosykos sent le figuier entier : feuilles vertes, lait de figue et bois. Une odeur verte, crémeuse et boisée, comme une journée d'été à l'ombre.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "medium",
+      "rating": 5,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795963779143,
+      "name": "Sultan Noir",
+      "brand": "Pascal Morabito",
+      "types": [
+        "Oriental",
+        "Epice",
+        "Cuir"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Pascal-Morabito/Sultan-Noir-62780.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Sultan Noir sent l'encens, puis la pomme à la cannelle sur un fond de cuir vanillé. Une odeur fumée au départ, puis chaude et gourmande",
+      "occasion": "Soirée, Occasions spéciales",
+      "longevity": "long",
+      "rating": 4,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795963883409,
+      "name": "Rain Wood",
+      "brand": "Perfumer H",
+      "types": [
+        "Vert",
+        "Boise"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Perfumer-H/Rain-Wood-84776.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne"
+      ],
+      "description": "Rain Wood sent le bois mouillé et la forêt après la pluie,",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "short",
+      "rating": 5,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795964064715,
+      "name": "Musamam White Intense",
+      "brand": "Lattafa",
+      "types": [
+        "Boise",
+        "Crémeux",
+        "Epice"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Lattafa-Perfumes/Musamam-White-Intense-85087.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne"
+      ],
+      "description": "Musamam White Intense sent la noix de coco, les épices et le santal sur un fond musqué. Une odeur crémeuse, chaude et un peu solaire.",
+      "occasion": "Quotidien, Soirée",
+      "longevity": "long",
+      "rating": 4,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795964232498,
+      "name": "Sceptre bronzite",
+      "brand": "Maison Alhambra",
+      "types": [
+        "Agrumes",
+        "Epice",
+        "Frais",
+        "Ambre"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Maison-Alhambra/Sceptre-Bronzite-95133.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Sceptre Bronzite sent le pamplemousse et le gingembre sur un fond d'ambroxan. Une odeur fraîche, pétillante et propre.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "short",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Tygar"
     }
   ],
   "perfumeTypes": [
@@ -477,7 +589,9 @@
     "Epice",
     "Tabac",
     "Agrumes",
-    "Doux"
+    "Doux",
+    "Vert",
+    "Crémeux"
   ],
   "uiPreferences": {
     "isFormOpen": true
