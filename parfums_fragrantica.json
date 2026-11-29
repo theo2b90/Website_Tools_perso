@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-11-29T14:57:30.461Z",
+  "exportedAt": "2026-11-29T15:39:44.963Z",
   "perfumes": [
     {
       "id": 1795959032369,
@@ -568,6 +568,403 @@
       "rating": null,
       "isDupe": true,
       "inspiredBy": "Tygar"
+    },
+    {
+      "id": 1795964419780,
+      "name": "Bucato Royale",
+      "brand": "Alysonoldoini",
+      "types": [
+        "Aldéhydé",
+        "Floral",
+        "Propre"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/ALYSONOLDOINI/Bucato-Royale-81963.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Bucato Royale sent le linge propre tout juste lavé, avec du citron et de la poire. Une odeur savonneuse, fraîche et lumineuse.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795964545041,
+      "name": "Kouros",
+      "brand": "Yves Saint Laurent",
+      "types": [
+        "Musque",
+        "Aromatique",
+        "Fougere"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Yves-Saint-Laurent/Kouros-735.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Kouros sent le savon et les épices sur un fond de cuir et de musc animal. Une odeur propre au départ, puis chaude, marquée et virile.",
+      "occasion": "Soirée, Affirmé",
+      "longevity": "long",
+      "rating": 3,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795964917425,
+      "name": "Odyssey Mandarin Sky",
+      "brand": "Armaf",
+      "types": [
+        "Agrumes",
+        "Gourmand",
+        "Ambre"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Armaf/Odyssey-Mandarin-Sky-83132.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Odyssey Mandarin Sky sent la mandarine et le caramel sur un fond boisé. Une odeur fraîche et sucrée, comme un agrume caramélisé.",
+      "occasion": "Quotidien, Sorties",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Scandal pour homme"
+    },
+    {
+      "id": 1795965039268,
+      "name": "Jaïpur Homme",
+      "brand": "Boucheron",
+      "types": [
+        "Oriental",
+        "Epice",
+        "Poudre"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Boucheron/Jaipur-Homme-Eau-de-Parfum-64096.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Jaïpur Homme sent le citron, puis la cannelle et la muscade sur un fond de vanille poudrée. Une odeur épicée, chaude et douce.",
+      "occasion": "Quotidien, Soirée",
+      "longevity": "long",
+      "rating": 4,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795965149596,
+      "name": "Acqua di Giò",
+      "brand": "Giorgio Armani",
+      "types": [
+        "Aquatique",
+        "Frais",
+        "Boise"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Giorgio-Armani/Acqua-di-Gio-410.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Acqua di Giò sent la mer et la bergamote sur un fond de cèdre. Une odeur fraîche, propre et légère.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "short",
+      "rating": 4,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795965288552,
+      "name": "Platinum Égoïste",
+      "brand": "Chanel",
+      "types": [
+        "Fougere",
+        "Vert",
+        "Aromatique"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Chanel/Egoiste-Platinum-614.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne"
+      ],
+      "description": "Platinum Égoïste sent la lavande et les herbes fraîches sur un fond de cèdre et de vétiver. Une odeur propre, verte et élégante.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "medium",
+      "rating": 4,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795965407001,
+      "name": "Pour Lui",
+      "brand": "Oscar de la Renta",
+      "types": [
+        "Aromatique",
+        "Epice",
+        "Cuir"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Oscar-de-la-Renta/Oscar-de-la-Renta-Pour-Lui-4542.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Pour Lui sent les herbes, la lavande et le clou de girofle sur un fond de cuir et de mousse. Une odeur sèche, épicée et très années 80.",
+      "occasion": "Soirée, Affirmé",
+      "longevity": "long",
+      "rating": 4,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795965586980,
+      "name": "Jorge di Profumo Aqua",
+      "brand": "Maison Alhambra",
+      "types": [
+        "Aquatique",
+        "Agrumes",
+        "Aromatique"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Maison-Alhambra/Jorge-di-Profumo-Aqua-95872.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Jorge di Profumo Aqua sent les agrumes et la mer sur un fond de cèdre et de musc. Une odeur fraîche, propre et légère.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "short",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Acqua di Gio"
+    },
+    {
+      "id": 1795965727176,
+      "name": "Fakhar",
+      "brand": "Lattafa",
+      "types": [
+        "Aromatique",
+        "Epice",
+        "Frais",
+        "Boise"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Lattafa-Perfumes/Fakhar-Black-70465.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "automne"
+      ],
+      "description": "Fakhar sent la pomme, le gingembre et la lavande sur un fond boisé. Une odeur fraîche, propre et un peu sucrée.",
+      "occasion": "Quotidien, Sorties",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Y d'YSL"
+    },
+    {
+      "id": 1795965837903,
+      "name": "Dark Door Intense",
+      "brand": "Maison Alhambra",
+      "types": [
+        "Poudre",
+        "Boise"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Maison-Alhambra/Dark-Door-Intense-94172.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Dark Door Intense sent l'iris poudré et le cacao sur un fond boisé. Une odeur douce, crémeuse et élégante, un peu rouge à lèvres.",
+      "occasion": "Soirée, Rendez-vous",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Dior homme intense"
+    },
+    {
+      "id": 1795965964242,
+      "name": "Mandarino di Amalfi",
+      "brand": "Tom Ford",
+      "types": [
+        "Agrumes",
+        "Aromatique",
+        "Frais"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Tom-Ford/Mandarino-di-Amalfi-25481.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Mandarino di Amalfi sent la mandarine pétillante avec de la menthe et des herbes fraîches. Une odeur lumineuse, vive et estivale.",
+      "occasion": "Quotidien",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795966087785,
+      "name": "Virgin Island Water",
+      "brand": "Creed",
+      "types": [
+        "Agrumes",
+        "Musque"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Creed/Virgin-Island-Water-111515.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Virgin Island Water sent le citron vert, la noix de coco et un peu de rhum blanc. Une odeur fraîche, tropicale et légèrement sucrée, comme un cocktail à la plage.",
+      "occasion": "Quotidien",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795966208873,
+      "name": "Kenzo Homme",
+      "brand": "Kenzo",
+      "types": [
+        "Aquatique",
+        "Boise",
+        "Aromatique"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Kenzo/Kenzo-Homme-Eau-de-Parfum-73225.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Kenzo Homme sent l'air marin salé sur un fond de bois et de santal. Une odeur fraîche, iodée et propre, comme une balade sur la côte.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795966318021,
+      "name": "Vanilla 28",
+      "brand": "Kayali",
+      "types": [
+        "Gourmand",
+        "Ambre"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Kayali-Fragrances/Vanilla-28-52616.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Vanilla 28 sent la vanille et le sucre brun sur un fond ambré. Une odeur chaude, sucrée et réconfortante",
+      "occasion": "Soirée, Quotidien",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795966426191,
+      "name": "Terre d'Hermès",
+      "brand": "Hermès",
+      "types": [
+        "Boise",
+        "Mineral",
+        "Agrumes"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Hermes/Terre-d-Hermes-17.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne",
+        "hiver"
+      ],
+      "description": "Terre d'Hermès sent l'orange et le pamplemousse sur un fond de bois et de pierre. Une odeur sèche, minérale et élégante.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "medium",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795966540575,
+      "name": "Tuxedo",
+      "brand": "YSL",
+      "types": [
+        "Epice",
+        "Boise",
+        "Vanillé"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Yves-Saint-Laurent/Tuxedo-32269.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Tuxedo sent le poivre et le patchouli sur un fond de vanille. Une odeur épicée, chaude et élégante.",
+      "occasion": "Soirée, élégant",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795966630062,
+      "name": "Oud Satin Mood",
+      "brand": "Maison Francis Kurkdjian",
+      "types": [
+        "Oud",
+        "Floral",
+        "Ambre"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Maison-Francis-Kurkdjian/Oud-Satin-Mood-30352.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Oud Satin Mood sent la rose et le oud sur un fond de vanille. Une odeur douce, riche et enveloppante, pas sombre du tout.",
+      "occasion": "Soirée, Occasions spéciales",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795966767706,
+      "name": "Naxos",
+      "brand": "Xerjoff",
+      "types": [
+        "Fougere",
+        "Epice",
+        "Gourmand"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Xerjoff/XJ-1861-Naxos-30529.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Naxos sent la lavande et le miel sur un fond de tabac et de vanille. Une odeur chaude, sucrée et élégante, avec une touche d'agrumes au départ.",
+      "occasion": "Soirée, Elégant",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": ""
     }
   ],
   "perfumeTypes": [
@@ -591,7 +988,12 @@
     "Agrumes",
     "Doux",
     "Vert",
-    "Crémeux"
+    "Crémeux",
+    "Aldéhydé",
+    "Propre",
+    "Mineral",
+    "Vanillé",
+    "Oud"
   ],
   "uiPreferences": {
     "isFormOpen": true
