@@ -356,8 +356,11 @@
                                 <button class="btn-secondary" id="resetLocalBtn" type="button">Recharger depuis fichier</button>
                         </div>
                         <details class="github-import">
-                                <summary>Importer et remplacer games.json sur GitHub</summary>
+                                <summary>Publier ou importer sur GitHub</summary>
                                 <p>Le fichier sera remplacé sur la branche indiquée. Utilise un jeton GitHub limité à ce dépôt avec l'autorisation Contents en lecture et écriture.</p>
+                                <div class="manage-actions">
+                                        <button class="btn-warn" id="publishGamesBtn" type="button">Publier la bibliothèque actuelle</button>
+                                </div>
                                 <label for="importFile">Fichier JSON à importer</label>
                                 <input class="search-input" id="importFile" type="file" accept=".json,application/json">
                                 <label for="githubRepository">Dépôt GitHub (propriétaire/dépôt)</label>
@@ -366,7 +369,7 @@
                                 <input class="search-input" id="githubBranch" value="main" autocomplete="off">
                                 <label for="githubToken">Jeton personnel GitHub</label>
                                 <input class="search-input" id="githubToken" type="password" autocomplete="off">
-                                <label class="remember-token"><input id="rememberGithubToken" type="checkbox"> Mémoriser le jeton dans ce navigateur après un import réussi</label>
+                                <label class="remember-token"><input id="rememberGithubToken" type="checkbox"> Mémoriser le jeton dans ce navigateur après une publication réussie</label>
                                 <p>Le jeton mémorisé est accessible aux scripts de ce site et aux personnes ou extensions ayant accès à ce profil de navigateur.</p>
                                 <div class="manage-actions">
                                         <button class="btn-warn" id="importJsonBtn" type="button">Remplacer sur GitHub</button>
@@ -694,26 +697,30 @@ function exportCurrentJson() {
         showManageStatus('Export JSON téléchargé.', false);
 }
 
-async function importJsonToGithub() {
+async function publishToGithub(importFile) {
         const fileInput = document.getElementById('importFile');
         const repository = document.getElementById('githubRepository').value.trim();
         const branch = document.getElementById('githubBranch').value.trim();
         const tokenInput = document.getElementById('githubToken');
         const token = tokenInput.value.trim();
-        const button = document.getElementById('importJsonBtn');
+        const importButton = document.getElementById('importJsonBtn');
+        const publishButton = document.getElementById('publishGamesBtn');
         const file = fileInput.files[0];
         const repositoryParts = repository.split('/');
 
-        if (!file || repositoryParts.length !== 2 ||
+        if ((importFile && !file) || repositoryParts.length !== 2 ||
             !repositoryParts.every(part => /^[a-zA-Z0-9_.-]+$/.test(part)) ||
             !branch || !token) {
-                showManageStatus('Choisis un fichier et renseigne le dépôt, la branche et le jeton GitHub.', true);
+                showManageStatus(importFile
+                        ? 'Choisis un fichier et renseigne le dépôt, la branche et le jeton GitHub.'
+                        : 'Renseigne le dépôt, la branche et le jeton GitHub.', true);
                 return;
         }
 
-        button.disabled = true;
+        importButton.disabled = true;
+        publishButton.disabled = true;
         try {
-                const content = await file.text();
+                const content = importFile ? await file.text() : JSON.stringify(dataModel, null, 2);
                 let model;
                 try {
                         model = JSON.parse(content);
@@ -724,7 +731,8 @@ async function importJsonToGithub() {
                         throw new Error('Format invalide : vérifie les catégories, leurs identifiants, types et listes de jeux.');
                 }
 
-                if (!confirm(`Remplacer games.json dans ${repository}, branche ${branch} ? Cette action crée un commit et remplace aussi la bibliothèque de ce navigateur.`)) {
+                const localWarning = importFile ? ' et remplace aussi la bibliothèque de ce navigateur' : '';
+                if (!confirm(`Remplacer games.json dans ${repository}, branche ${branch} ? Les changements déjà présents sur GitHub seront écrasés. Cette action crée un commit${localWarning}.`)) {
                         return;
                 }
 
@@ -763,19 +771,22 @@ async function importJsonToGithub() {
                         throw new Error(`Échec de la publication sur GitHub (HTTP ${response.status}). Vérifie les droits du jeton et la protection de la branche.`);
                 }
 
-                dataModel = model;
-                refreshAllFromModel();
-                flipped = false;
-                showEmptyCards();
-                const drawBtn = document.getElementById('drawBtn');
-                drawBtn.disabled = false;
-                drawBtn.textContent = 'Tirer 4 Jeux';
-                try {
-                        saveLocalModel();
-                } catch (error) {
-                        console.error(error);
-                        showManageStatus('Fichier publié sur GitHub, mais impossible de sauvegarder la bibliothèque dans ce navigateur.', true);
-                        return;
+                if (importFile) {
+                        dataModel = model;
+                        refreshAllFromModel();
+                        flipped = false;
+                        showEmptyCards();
+                        const drawBtn = document.getElementById('drawBtn');
+                        drawBtn.disabled = false;
+                        drawBtn.textContent = 'Tirer 4 Jeux';
+                        try {
+                                saveLocalModel();
+                        } catch (error) {
+                                console.error(error);
+                                showManageStatus('Fichier publié sur GitHub, mais impossible de sauvegarder la bibliothèque dans ce navigateur.', true);
+                                return;
+                        }
+                        fileInput.value = '';
                 }
                 try {
                         if (document.getElementById('rememberGithubToken').checked) {
@@ -788,13 +799,15 @@ async function importJsonToGithub() {
                         showManageStatus('Fichier publié sur GitHub, mais impossible de mettre à jour le jeton mémorisé dans ce navigateur.', true);
                         return;
                 }
-                fileInput.value = '';
-                showManageStatus('Fichier publié sur GitHub. Le déploiement peut prendre quelques minutes.', false);
+                showManageStatus(importFile
+                        ? 'Fichier publié sur GitHub. Le déploiement peut prendre quelques minutes.'
+                        : 'Bibliothèque publiée sur GitHub. Les modifications faites pendant la publication ne sont pas incluses. Le déploiement peut prendre quelques minutes.', false);
         } catch (error) {
                 console.error(error);
-                showManageStatus(error.message || 'Échec de l’import JSON.', true);
+                showManageStatus(error.message || 'Échec de la publication sur GitHub.', true);
         } finally {
-                button.disabled = false;
+                importButton.disabled = false;
+                publishButton.disabled = false;
         }
 }
 
@@ -837,6 +850,7 @@ function bindManageActions() {
         const moveBtn = document.getElementById('markCompletedBtn');
         const exportBtn = document.getElementById('exportJsonBtn');
         const importBtn = document.getElementById('importJsonBtn');
+        const publishBtn = document.getElementById('publishGamesBtn');
         const forgetTokenBtn = document.getElementById('forgetGithubTokenBtn');
         const resetBtn = document.getElementById('resetLocalBtn');
 
@@ -853,7 +867,10 @@ function bindManageActions() {
                 exportBtn.onclick = exportCurrentJson;
         }
         if (importBtn) {
-                importBtn.onclick = importJsonToGithub;
+                importBtn.onclick = () => publishToGithub(true);
+        }
+        if (publishBtn) {
+                publishBtn.onclick = () => publishToGithub(false);
         }
         if (forgetTokenBtn) {
                 forgetTokenBtn.onclick = forgetGithubToken;
