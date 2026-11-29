@@ -278,7 +278,8 @@
       .type-remove-btn:hover {
         background: #b74f07;
       }
-      input {
+      input,
+      textarea {
         width: 100%;
         padding: 11px 12px;
         border: 1px solid #ced6f5;
@@ -288,7 +289,8 @@
         background: #ffffff;
         color: var(--text-main);
       }
-      input:focus {
+      input:focus,
+      textarea:focus {
         outline: none;
         border-color: var(--accent);
         box-shadow: 0 0 0 3px rgba(51, 88, 255, 0.15);
@@ -329,6 +331,7 @@
       }
       .perfume-card-inner {
         position: relative;
+        display: grid;
         width: 100%;
         height: 100%;
         min-height: 250px;
@@ -339,8 +342,8 @@
         transform: rotateY(180deg);
       }
       .card-face {
-        position: absolute;
-        inset: 0;
+        position: relative;
+        grid-area: 1 / 1;
         border-radius: 14px;
         border: 1px solid #e5eafe;
         box-shadow: var(--shadow-soft);
@@ -435,6 +438,43 @@
         font-weight: 600;
         color: #4b5f9f;
         line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .perfume-description {
+        margin: 8px 0 8px 8px;
+        color: #425175;
+        font-size: 0.88rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .details-grid select {
+        width: 100%;
+        min-width: 0;
+      }
+      .details-grid textarea {
+        resize: vertical;
+        min-height: 76px;
+      }
+      .details-dialog {
+        width: min(560px, calc(100% - 32px));
+        max-height: calc(100% - 32px);
+        margin: auto;
+        padding: 20px;
+        border: 0;
+        border-radius: 16px;
+        color: var(--text-main);
+      }
+      .details-dialog::backdrop {
+        background: rgba(15, 23, 42, 0.65);
+      }
+      .details-dialog .actions-bar {
+        margin-bottom: 0;
       }
       .loading {
         color: #78839f;
@@ -720,6 +760,33 @@
               <button class="add-btn" onclick="addPerfume()">Ajouter</button>
             </div>
           </div>
+          <div class="details-grid">
+            <div class="field">
+              <label class="field-label" for="newDescription">Phrase descriptive (facultatif)</label>
+              <textarea id="newDescription" maxlength="200" placeholder="Frais et boisé, élégant au quotidien"></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="newOccasion">Occasion (facultatif)</label>
+              <input id="newOccasion" maxlength="100" placeholder="Quotidien, soirée, travail...">
+            </div>
+            <div class="field">
+              <label class="field-label" for="newLongevity">Tenue (facultatif)</label>
+              <select id="newLongevity">
+                <option value="">Non renseignée</option>
+                <option value="short">Courte</option>
+                <option value="medium">Moyenne</option>
+                <option value="long">Longue</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="newRating">Appréciation personnelle (facultatif)</label>
+              <select id="newRating">
+                <option value="">Non renseignée</option>
+                <option value="1">1 / 5</option><option value="2">2 / 5</option>
+                <option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option>
+              </select>
+            </div>
+          </div>
           <div class="type-section">
             <div class="type-row">
               <div class="type-select-title">
@@ -849,8 +916,46 @@
       <input type="file" id="fileInput" accept=".json" style="display: none" />
     </div>
 
+    <dialog class="details-dialog" id="perfumeDetailsDialog" aria-labelledby="perfumeDetailsTitle">
+      <form id="perfumeDetailsForm">
+        <h2 class="section-title" id="perfumeDetailsTitle">Modifier les informations</h2>
+        <div class="details-grid">
+          <div class="field">
+            <label class="field-label" for="editDescription">Phrase descriptive</label>
+            <textarea id="editDescription" maxlength="200"></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="editOccasion">Occasion</label>
+            <input id="editOccasion" maxlength="100">
+          </div>
+          <div class="field">
+            <label class="field-label" for="editLongevity">Tenue</label>
+            <select id="editLongevity">
+              <option value="">Non renseignée</option>
+              <option value="short">Courte</option>
+              <option value="medium">Moyenne</option>
+              <option value="long">Longue</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="editRating">Appréciation personnelle</label>
+            <select id="editRating">
+              <option value="">Non renseignée</option>
+              <option value="1">1 / 5</option><option value="2">2 / 5</option>
+              <option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions-bar">
+          <button type="submit">Enregistrer</button>
+          <button type="button" class="import-btn" id="cancelPerfumeDetails">Annuler</button>
+        </div>
+      </form>
+    </dialog>
+
     <script>
       const SEASONS = ["printemps", "ete", "automne", "hiver"];
+      const LONGEVITY_LABELS = { short: "Courte", medium: "Moyenne", long: "Longue" };
       const PERFUME_DATA_URL = "./parfums_fragrantica.json";
       const GITHUB_TOKEN_STORAGE_KEY = "games_github_token";
       const DEFAULT_TYPES = [
@@ -876,6 +981,7 @@
       let selectedSeasonFilter = "all";
       let selectedTypeFilter = "all";
       let selectedTypesDraft = [];
+      let editingPerfumeId = null;
 
       function escapeHtml(value) {
         return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -1251,6 +1357,58 @@
         return `${typeText} • ${seasonsText}`;
       }
 
+      function readPerfumeDetails(prefix) {
+        const rating = document.getElementById(`${prefix}Rating`).value;
+        return {
+          description: document.getElementById(`${prefix}Description`).value.trim(),
+          occasion: document.getElementById(`${prefix}Occasion`).value.trim(),
+          longevity: document.getElementById(`${prefix}Longevity`).value,
+          rating: rating ? Number(rating) : null,
+        };
+      }
+
+      function editPerfumeDetails(id) {
+        const perfume = perfumes.find((item) => item.id === id);
+        if (!perfume) {
+          alert("Parfum introuvable.");
+          return;
+        }
+        editingPerfumeId = id;
+        document.getElementById("perfumeDetailsTitle").textContent = `Informations : ${perfume.name}`;
+        document.getElementById("editDescription").value = perfume.description || "";
+        document.getElementById("editOccasion").value = perfume.occasion || "";
+        document.getElementById("editLongevity").value = perfume.longevity || "";
+        document.getElementById("editRating").value = perfume.rating == null ? "" : String(perfume.rating);
+        document.getElementById("perfumeDetailsDialog").showModal();
+      }
+
+      document.getElementById("perfumeDetailsForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const perfume = perfumes.find((item) => item.id === editingPerfumeId);
+        if (!perfume) {
+          alert("Ce parfum n'est plus dans la collection.");
+          return;
+        }
+        const details = readPerfumeDetails("edit");
+        const updated = perfumes.map((item) =>
+          item.id === editingPerfumeId ? { ...item, ...details } : item,
+        );
+        try {
+          savePerfumes(updated);
+        } catch (error) {
+          console.error(error);
+          alert("Impossible d'enregistrer les informations dans ce navigateur.");
+          return;
+        }
+        Object.assign(perfume, details);
+        renderPerfumes();
+        document.getElementById("perfumeDetailsDialog").close();
+      });
+
+      document.getElementById("cancelPerfumeDetails").addEventListener("click", () => {
+        document.getElementById("perfumeDetailsDialog").close();
+      });
+
       async function addPerfume() {
         const nameInput = document.getElementById("perfumeName");
         const brandInput = document.getElementById("perfumeBrand");
@@ -1289,6 +1447,7 @@
           url: manualUrl || null,
           searching: !manualUrl,
           seasons: seasons,
+          ...readPerfumeDetails("new"),
         };
 
         perfumes.push(perfume);
@@ -1306,6 +1465,9 @@
         nameInput.value = "";
         brandInput.value = "";
         linkInput.value = "";
+        for (const field of ["Description", "Occasion", "Longevity", "Rating"]) {
+          document.getElementById(`new${field}`).value = "";
+        }
         document
           .querySelectorAll('#seasonOptions input[type="checkbox"]')
           .forEach((input) => {
@@ -1343,8 +1505,8 @@
         renderPerfumes();
       }
 
-      function savePerfumes() {
-        localStorage.setItem("perfumes", JSON.stringify(perfumes));
+      function savePerfumes(model = perfumes) {
+        localStorage.setItem("perfumes", JSON.stringify(model));
       }
 
       function renderPerfumes() {
@@ -1400,6 +1562,10 @@
               Array.isArray(perfume.seasons) && perfume.seasons.length
                 ? perfume.seasons.map(capitalizeSeason).join(" / ")
                 : "Non definie";
+            const longevity = Object.prototype.hasOwnProperty.call(LONGEVITY_LABELS, perfume.longevity)
+              ? LONGEVITY_LABELS[perfume.longevity] : "";
+            const rating = Number.isInteger(perfume.rating) && perfume.rating >= 1 && perfume.rating <= 5
+              ? `${perfume.rating} / 5` : "";
             return `
                 <div class="perfume-card">
                     <div class="perfume-card-inner">
@@ -1407,14 +1573,19 @@
                             <div class="front-badge">Etiquette parfum</div>
                             <div class="perfume-name">${escapeHtml(perfume.name)}</div>
                             ${perfume.brand ? `<div class="perfume-brand">${escapeHtml(perfume.brand)}</div>` : '<div class="perfume-brand">Marque non definie</div>'}
+                            ${perfume.description ? `<div class="perfume-description">${escapeHtml(perfume.description)}</div>` : ""}
                             <div class="perfume-meta-list">
                                 <div class="meta-item"><span class="meta-label">Types</span><span class="meta-value">${escapeHtml(typesText)}</span></div>
                                 <div class="meta-item"><span class="meta-label">Saisons</span><span class="meta-value">${escapeHtml(seasonsText)}</span></div>
+                                ${perfume.occasion ? `<div class="meta-item"><span class="meta-label">Occasion</span><span class="meta-value">${escapeHtml(perfume.occasion)}</span></div>` : ""}
+                                ${longevity ? `<div class="meta-item"><span class="meta-label">Tenue</span><span class="meta-value">${longevity}</span></div>` : ""}
+                                ${rating ? `<div class="meta-item"><span class="meta-label">Avis</span><span class="meta-value">${rating}</span></div>` : ""}
                             </div>
                             ${perfume.searching ? '<div class="loading">Recherche Fragrantica en cours...</div>' : linkHref ? '<div class="status-found">Lien Fragrantica configure</div>' : '<div class="status-missing">Lien Fragrantica non configure</div>'}
                         </div>
                         <div class="card-face action-face">
                             <div class="action-title">Actions rapides</div>
+                            <button class="link-edit-btn" onclick="editPerfumeDetails(JSON.parse(decodeURIComponent('${encodedId}')))">Modifier les informations</button>
                             <button class="link-edit-btn" onclick="editPerfumeLink(JSON.parse(decodeURIComponent('${encodedId}')))">Modifier le lien</button>
                             <a class="${linkButtonClass}" href="${escapeHtml(linkHref || '#')}" target="_blank" rel="noopener noreferrer">Visiter Fragrantica</a>
                             <button class="remove-btn" onclick="removePerfume(JSON.parse(decodeURIComponent('${encodedId}')))">Supprimer</button>
@@ -1516,6 +1687,10 @@
           typeof perfume.name === "string" && perfume.name.trim() &&
           (perfume.brand == null || typeof perfume.brand === "string") &&
           (perfume.url == null || typeof perfume.url === "string") &&
+          (perfume.description == null || typeof perfume.description === "string") &&
+          (perfume.occasion == null || typeof perfume.occasion === "string") &&
+          (perfume.longevity == null || ["", "short", "medium", "long"].includes(perfume.longevity)) &&
+          (perfume.rating == null || (Number.isInteger(perfume.rating) && perfume.rating >= 1 && perfume.rating <= 5)) &&
           (perfume.type == null || typeof perfume.type === "string") &&
           (perfume.types == null || (Array.isArray(perfume.types) && perfume.types.every((type) => typeof type === "string"))) &&
           (perfume.seasons == null || typeof perfume.seasons === "string" ||
