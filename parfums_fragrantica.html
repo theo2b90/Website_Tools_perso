@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- This HTML file reads/writes to parfums_fragrantica.json in the same directory -->
 <html lang="fr">
   <head>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -592,6 +591,33 @@
       .import-btn {
         background: linear-gradient(135deg, #1677cc, #115da0);
       }
+      .github-section {
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .github-section summary {
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .github-section p {
+        margin: 10px 0;
+        font-size: 0.9rem;
+      }
+      .github-section .field {
+        margin: 10px 0;
+      }
+      .github-section .actions-bar {
+        margin: 10px 0;
+      }
+      .github-section input[type="checkbox"] {
+        width: auto;
+      }
+      .github-status {
+        color: #f8fbff;
+        margin-bottom: 12px;
+      }
       .empty-state {
         text-align: center;
         color: #f6f9ff;
@@ -783,8 +809,39 @@
         <button class="import-btn" onclick="importPerfumes()">
           Importer JSON
         </button>
+        <button class="import-btn" type="button" onclick="reloadPerfumesFromFile()">
+          Recharger depuis le fichier
+        </button>
       </div>
 
+      <details class="github-section">
+        <summary>Publier ou importer sur GitHub</summary>
+        <p>La publication remplace le fichier sur la branche indiquée. Utilise un jeton GitHub autorisé en lecture et écriture sur le contenu du dépôt.</p>
+        <div class="field">
+          <label class="field-label" for="githubRepository">Dépôt GitHub</label>
+          <input id="githubRepository" value="theo2b90/Website_Tools_perso" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="githubBranch">Branche</label>
+          <input id="githubBranch" value="main" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="githubToken">Jeton personnel GitHub</label>
+          <input id="githubToken" type="password" autocomplete="off" />
+        </div>
+        <label><input id="rememberGithubToken" type="checkbox" /> Mémoriser le jeton dans ce navigateur après une publication réussie</label>
+        <p>Le jeton mémorisé est accessible aux scripts de ce site et aux personnes ou extensions ayant accès à ce profil de navigateur.</p>
+        <div class="actions-bar">
+          <button class="export-btn" id="publishPerfumesBtn" type="button">Publier la collection actuelle</button>
+          <button class="import-btn" id="forgetGithubTokenBtn" type="button">Oublier le jeton</button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="githubImportFile">Fichier JSON à publier</label>
+          <input id="githubImportFile" type="file" accept=".json,application/json" />
+        </div>
+        <button class="import-btn" id="publishImportBtn" type="button">Importer et remplacer sur GitHub</button>
+      </details>
+      <div id="githubStatus" class="github-status" role="status"></div>
       <div id="perfumesContainer" class="perfumes-grid"></div>
       <div id="emptyState" class="empty-state">
         Aucun parfum ajouté pour le moment
@@ -794,6 +851,8 @@
 
     <script>
       const SEASONS = ["printemps", "ete", "automne", "hiver"];
+      const PERFUME_DATA_URL = "./parfums_fragrantica.json";
+      const GITHUB_TOKEN_STORAGE_KEY = "games_github_token";
       const DEFAULT_TYPES = [
         "Floral",
         "Ambre",
@@ -817,6 +876,21 @@
       let selectedSeasonFilter = "all";
       let selectedTypeFilter = "all";
       let selectedTypesDraft = [];
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        })[char]);
+      }
+
+      function safeLink(value) {
+        try {
+          const url = new URL(value);
+          return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+        } catch {
+          return "";
+        }
+      }
 
       function capitalizeSeason(season) {
         if (!season) return "";
@@ -901,7 +975,7 @@
         typeSelect.innerHTML =
           '<option value="">Selectionner un type</option>' +
           perfumeTypes
-            .map((type) => `<option value="${type}">${type}</option>`)
+            .map((type) => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`)
             .join("");
 
         if (currentValue && perfumeTypes.includes(currentValue)) {
@@ -922,7 +996,7 @@
         typeOptions.innerHTML = visibleTypes
           .map((type) => {
             const checked = selectedTypesDraft.includes(type) ? "checked" : "";
-            return `<label class="type-option"><input type="checkbox" value="${type}" ${checked}>${type}</label>`;
+            return `<label class="type-option"><input type="checkbox" value="${escapeHtml(type)}" ${checked}>${escapeHtml(type)}</label>`;
           })
           .join("");
 
@@ -955,7 +1029,8 @@
 
         preview.innerHTML = selectedTypesDraft
           .map((type) => {
-            return `<span class="selected-type-chip">${type}<button type="button" onclick="removeDraftType('${encodeURIComponent(type)}')">x</button></span>`;
+            const encoded = encodeURIComponent(type).replace(/'/g, "%27");
+            return `<span class="selected-type-chip">${escapeHtml(type)}<button type="button" onclick="removeDraftType('${encoded}')">x</button></span>`;
           })
           .join("");
       }
@@ -1043,7 +1118,7 @@
         typeFilter.innerHTML =
           '<option value="all">Tous les types</option>' +
           perfumeTypes
-            .map((type) => `<option value="${type}">${type}</option>`)
+            .map((type) => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`)
             .join("");
 
         if (
@@ -1128,7 +1203,6 @@
       }
 
       perfumes = perfumes.map(normalizePerfume);
-      savePerfumes();
       perfumeTypes = normalizeTypeList(perfumeTypes);
       ensureDefaultTypes();
       uiPreferences = normalizeUiPreferences(uiPreferences);
@@ -1313,10 +1387,11 @@
         emptyState.style.display = "none";
         container.innerHTML = filteredPerfumes
           .map((perfume) => {
-            const linkButtonClass = perfume.url
+            const linkHref = safeLink(perfume.url);
+            const linkButtonClass = linkHref
               ? "open-link-btn"
               : "open-link-btn disabled";
-            const linkHref = perfume.url || "#";
+            const encodedId = encodeURIComponent(JSON.stringify(perfume.id)).replace(/'/g, "%27");
             const typesText =
               Array.isArray(perfume.types) && perfume.types.length
                 ? perfume.types.join(" / ")
@@ -1330,19 +1405,19 @@
                     <div class="perfume-card-inner">
                         <div class="card-face info-face">
                             <div class="front-badge">Etiquette parfum</div>
-                            <div class="perfume-name">${perfume.name}</div>
-                            ${perfume.brand ? `<div class="perfume-brand">${perfume.brand}</div>` : '<div class="perfume-brand">Marque non definie</div>'}
+                            <div class="perfume-name">${escapeHtml(perfume.name)}</div>
+                            ${perfume.brand ? `<div class="perfume-brand">${escapeHtml(perfume.brand)}</div>` : '<div class="perfume-brand">Marque non definie</div>'}
                             <div class="perfume-meta-list">
-                                <div class="meta-item"><span class="meta-label">Types</span><span class="meta-value">${typesText}</span></div>
-                                <div class="meta-item"><span class="meta-label">Saisons</span><span class="meta-value">${seasonsText}</span></div>
+                                <div class="meta-item"><span class="meta-label">Types</span><span class="meta-value">${escapeHtml(typesText)}</span></div>
+                                <div class="meta-item"><span class="meta-label">Saisons</span><span class="meta-value">${escapeHtml(seasonsText)}</span></div>
                             </div>
-                            ${perfume.searching ? '<div class="loading">Recherche Fragrantica en cours...</div>' : perfume.url ? '<div class="status-found">Lien Fragrantica configure</div>' : '<div class="status-missing">Lien Fragrantica non configure</div>'}
+                            ${perfume.searching ? '<div class="loading">Recherche Fragrantica en cours...</div>' : linkHref ? '<div class="status-found">Lien Fragrantica configure</div>' : '<div class="status-missing">Lien Fragrantica non configure</div>'}
                         </div>
                         <div class="card-face action-face">
                             <div class="action-title">Actions rapides</div>
-                            <button class="link-edit-btn" onclick="editPerfumeLink(${perfume.id})">Modifier le lien</button>
-                            <a class="${linkButtonClass}" href="${linkHref}" target="_blank" rel="noopener noreferrer">Visiter Fragrantica</a>
-                            <button class="remove-btn" onclick="removePerfume(${perfume.id})">Supprimer</button>
+                            <button class="link-edit-btn" onclick="editPerfumeLink(JSON.parse(decodeURIComponent('${encodedId}')))">Modifier le lien</button>
+                            <a class="${linkButtonClass}" href="${escapeHtml(linkHref || '#')}" target="_blank" rel="noopener noreferrer">Visiter Fragrantica</a>
+                            <button class="remove-btn" onclick="removePerfume(JSON.parse(decodeURIComponent('${encodedId}')))">Supprimer</button>
                         </div>
                     </div>
                 </div>`;
@@ -1419,15 +1494,76 @@
       renderPerfumes();
     </script>
     <script>
-      function exportPerfumes() {
-        const exportPayload = {
+      function currentPayload() {
+        return {
           version: 2,
           exportedAt: new Date().toISOString(),
-          perfumes: perfumes,
-          perfumeTypes: perfumeTypes,
-          uiPreferences: uiPreferences,
+          perfumes,
+          perfumeTypes,
+          uiPreferences,
         };
-        const dataStr = JSON.stringify(exportPayload, null, 2);
+      }
+
+      function collectionSnapshot() {
+        return JSON.stringify({ perfumes, perfumeTypes, uiPreferences });
+      }
+
+      function parsePerfumePayload(data) {
+        const list = Array.isArray(data) ? data : data?.perfumes;
+        if (!Array.isArray(list) || !list.every((perfume) =>
+          perfume && typeof perfume === "object" &&
+          (typeof perfume.id === "string" || (typeof perfume.id === "number" && Number.isFinite(perfume.id))) &&
+          typeof perfume.name === "string" && perfume.name.trim() &&
+          (perfume.brand == null || typeof perfume.brand === "string") &&
+          (perfume.url == null || typeof perfume.url === "string") &&
+          (perfume.type == null || typeof perfume.type === "string") &&
+          (perfume.types == null || (Array.isArray(perfume.types) && perfume.types.every((type) => typeof type === "string"))) &&
+          (perfume.seasons == null || typeof perfume.seasons === "string" ||
+            (Array.isArray(perfume.seasons) && perfume.seasons.every((season) => typeof season === "string")))
+        )) {
+          throw new Error("Format JSON invalide : vérifie la liste de parfums et leurs champs.");
+        }
+        if (!Array.isArray(data) && data.perfumeTypes != null &&
+            (!Array.isArray(data.perfumeTypes) || !data.perfumeTypes.every((type) => typeof type === "string"))) {
+          throw new Error("Format JSON invalide : la liste des types est incorrecte.");
+        }
+        if (!Array.isArray(data) && data.uiPreferences != null &&
+            (typeof data.uiPreferences !== "object" || Array.isArray(data.uiPreferences))) {
+          throw new Error("Format JSON invalide : les préférences sont incorrectes.");
+        }
+        return {
+          perfumes: list.map(normalizePerfume),
+          perfumeTypes: !Array.isArray(data) && Array.isArray(data.perfumeTypes)
+            ? normalizeTypeList(data.perfumeTypes) : perfumeTypes.slice(),
+          uiPreferences: !Array.isArray(data) && data.uiPreferences
+            ? normalizeUiPreferences(data.uiPreferences) : { ...uiPreferences },
+        };
+      }
+
+      function applyPerfumePayload(payload) {
+        perfumes = payload.perfumes;
+        perfumeTypes = payload.perfumeTypes;
+        uiPreferences = payload.uiPreferences;
+        selectedTypesDraft = [];
+        savePerfumes();
+        ensureDefaultTypes();
+        saveUiPreferences();
+        populateTypeSelect();
+        populateTypeOptions();
+        populateTypeFilterSelect();
+        renderSelectedTypesPreview();
+        applyFormVisibilityPreference();
+        renderPerfumes();
+      }
+
+      function showGithubStatus(message, isError = false) {
+        const status = document.getElementById("githubStatus");
+        status.textContent = message;
+        status.style.color = isError ? "#ffe0e0" : "#f8fbff";
+      }
+
+      function exportPerfumes() {
+        const dataStr = JSON.stringify(currentPayload(), null, 2);
         const dataBlob = new Blob([dataStr], { type: "application/json" });
         const url = URL.createObjectURL(dataBlob);
         const link = document.createElement("a");
@@ -1441,60 +1577,182 @@
         document.getElementById("fileInput").click();
       }
 
-      document.getElementById("fileInput").addEventListener("change", (e) => {
+      document.getElementById("fileInput").addEventListener("change", async (e) => {
         const file = e.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (event) => {
-            try {
-              const imported = JSON.parse(event.target.result);
-              if (Array.isArray(imported)) {
-                // Legacy format support: old exports stored only the perfume list.
-                perfumes = imported.map(normalizePerfume);
-                savePerfumes();
-                renderPerfumes();
-                alert("Parfums importés avec succès!");
-                return;
-              }
-
-              if (
-                imported &&
-                typeof imported === "object" &&
-                Array.isArray(imported.perfumes)
-              ) {
-                perfumes = imported.perfumes.map(normalizePerfume);
-                savePerfumes();
-
-                if (Array.isArray(imported.perfumeTypes)) {
-                  perfumeTypes = normalizeTypeList(imported.perfumeTypes);
-                  ensureDefaultTypes();
-                  savePerfumeTypes();
-                  populateTypeSelect();
-                  populateTypeOptions();
-                  populateTypeFilterSelect();
-                }
-
-                if (
-                  imported.uiPreferences &&
-                  typeof imported.uiPreferences === "object"
-                ) {
-                  uiPreferences = normalizeUiPreferences(
-                    imported.uiPreferences,
-                  );
-                  saveUiPreferences();
-                  applyFormVisibilityPreference();
-                }
-
-                renderPerfumes();
-                alert("Parfums importés avec succès!");
-              }
-            } catch (error) {
-              alert("Erreur: fichier JSON invalide");
-            }
-          };
-          reader.readAsText(file);
+        if (!file) return;
+        const snapshot = collectionSnapshot();
+        try {
+          const payload = parsePerfumePayload(JSON.parse(await file.text()));
+          if (!confirm("Remplacer la collection enregistrée dans ce navigateur ?")) return;
+          if (snapshot !== collectionSnapshot()) {
+            throw new Error("La collection a changé pendant la lecture du fichier ; elle n'a pas été remplacée.");
+          }
+          applyPerfumePayload(payload);
+          showGithubStatus("Collection importée dans ce navigateur ; elle n'est pas encore publiée sur GitHub.");
+        } catch (error) {
+          console.error(error);
+          showGithubStatus(`Import local impossible : ${error.message}`, true);
+        } finally {
+          e.target.value = "";
         }
       });
+
+      async function fetchPerfumePayload() {
+        const response = await fetch(PERFUME_DATA_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Impossible de charger le fichier (HTTP ${response.status}).`);
+        return parsePerfumePayload(await response.json());
+      }
+
+      async function reloadPerfumesFromFile() {
+        if (!confirm("Remplacer la collection de ce navigateur par le fichier publié sur le site ?")) return;
+        const snapshot = collectionSnapshot();
+        try {
+          const payload = await fetchPerfumePayload();
+          if (snapshot !== collectionSnapshot()) {
+            throw new Error("La collection a changé pendant le chargement ; elle n'a pas été remplacée.");
+          }
+          applyPerfumePayload(payload);
+          showGithubStatus("Collection rechargée depuis le fichier du site.");
+        } catch (error) {
+          console.error(error);
+          showGithubStatus(`Rechargement impossible : ${error.message}`, true);
+        }
+      }
+
+      async function loadInitialPerfumes() {
+        if (localStorage.getItem("perfumes") !== null) return;
+        const snapshot = collectionSnapshot();
+        try {
+          const payload = await fetchPerfumePayload();
+          if (localStorage.getItem("perfumes") !== null || snapshot !== collectionSnapshot()) return;
+          applyPerfumePayload(payload);
+        } catch (error) {
+          console.error(error);
+          showGithubStatus(`Chargement de la collection partagée impossible : ${error.message}`, true);
+        }
+      }
+
+      async function publishPerfumesToGithub(importFile) {
+        const fileInput = document.getElementById("githubImportFile");
+        const repository = document.getElementById("githubRepository").value.trim();
+        const repositoryParts = repository.split("/");
+        const branch = document.getElementById("githubBranch").value.trim();
+        const token = document.getElementById("githubToken").value.trim();
+        const file = fileInput.files[0];
+        const publishButton = document.getElementById("publishPerfumesBtn");
+        const importButton = document.getElementById("publishImportBtn");
+        if ((importFile && !file) || repositoryParts.length !== 2 ||
+            !repositoryParts.every((part) => /^[a-zA-Z0-9_.-]+$/.test(part)) || !branch || !token) {
+          showGithubStatus("Renseigne le dépôt, la branche, le jeton et, pour l'import, un fichier JSON.", true);
+          return;
+        }
+
+        publishButton.disabled = true;
+        importButton.disabled = true;
+        const snapshot = collectionSnapshot();
+        try {
+          const content = importFile ? await file.text() : JSON.stringify(currentPayload(), null, 2);
+          const payload = parsePerfumePayload(JSON.parse(content));
+          const localWarning = importFile ? " et remplace aussi la collection de ce navigateur" : "";
+          if (!confirm(`Remplacer parfums_fragrantica.json dans ${repository}, branche ${branch} ? Les changements déjà présents sur GitHub seront écrasés. Cette action crée un commit${localWarning}.`)) return;
+
+          showGithubStatus("Publication sur GitHub en cours...");
+          const apiUrl = `https://api.github.com/repos/${repositoryParts.map(encodeURIComponent).join("/")}/contents/parfums_fragrantica.json`;
+          const headers = {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${token}`,
+            "X-GitHub-Api-Version": "2022-11-28",
+          };
+          const currentResponse = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+          let sha;
+          if (currentResponse.ok) {
+            const currentFile = await currentResponse.json();
+            if (currentFile.type !== "file" || typeof currentFile.sha !== "string") {
+              throw new Error("Le fichier GitHub n'est pas valide.");
+            }
+            sha = currentFile.sha;
+          } else if (currentResponse.status !== 404) {
+            throw new Error(`Lecture GitHub impossible (HTTP ${currentResponse.status}).`);
+          }
+
+          const bytes = new TextEncoder().encode(content);
+          let binary = "";
+          for (const byte of bytes) binary += String.fromCharCode(byte);
+          const body = { message: "Mettre à jour les parfums", content: btoa(binary), branch };
+          if (sha) body.sha = sha;
+          const response = await fetch(apiUrl, {
+            method: "PUT",
+            headers: { ...headers, "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          if (!response.ok) throw new Error(`Publication GitHub impossible (HTTP ${response.status}). Vérifie les droits et la branche.`);
+
+          const localChanged = importFile && snapshot !== collectionSnapshot();
+          if (importFile && !localChanged) {
+            try {
+              applyPerfumePayload(payload);
+            } catch (error) {
+              console.error(error);
+              showGithubStatus("Fichier publié sur GitHub, mais impossible de remplacer la collection locale.", true);
+              return;
+            }
+            fileInput.value = "";
+          }
+          try {
+            if (document.getElementById("rememberGithubToken").checked) {
+              localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token);
+            } else {
+              localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
+            }
+          } catch (error) {
+            console.error(error);
+            showGithubStatus("Fichier publié sur GitHub, mais impossible de mettre à jour le jeton mémorisé.", true);
+            return;
+          }
+          if (localChanged) {
+            showGithubStatus("Fichier publié sur GitHub ; les changements locaux pendant la publication ont été conservés.");
+          } else {
+            showGithubStatus("Collection publiée sur GitHub. Les changements effectués pendant l'envoi ne sont pas inclus ; le déploiement peut prendre quelques minutes.");
+          }
+        } catch (error) {
+          console.error(error);
+          showGithubStatus(`Publication impossible : ${error.message}`, true);
+        } finally {
+          publishButton.disabled = false;
+          importButton.disabled = false;
+        }
+      }
+
+      function loadGithubToken() {
+        try {
+          const token = localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY);
+          if (token) {
+            document.getElementById("githubToken").value = token;
+            document.getElementById("rememberGithubToken").checked = true;
+          }
+        } catch (error) {
+          console.error(error);
+          showGithubStatus("Impossible de lire le jeton mémorisé.", true);
+        }
+      }
+
+      function forgetGithubToken() {
+        try {
+          localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
+          document.getElementById("githubToken").value = "";
+          document.getElementById("rememberGithubToken").checked = false;
+          showGithubStatus("Jeton oublié dans ce navigateur, pour les pages de jeux et de parfums.");
+        } catch (error) {
+          console.error(error);
+          showGithubStatus("Impossible de supprimer le jeton mémorisé.", true);
+        }
+      }
+
+      document.getElementById("publishPerfumesBtn").addEventListener("click", () => publishPerfumesToGithub(false));
+      document.getElementById("publishImportBtn").addEventListener("click", () => publishPerfumesToGithub(true));
+      document.getElementById("forgetGithubTokenBtn").addEventListener("click", forgetGithubToken);
+      loadGithubToken();
+      loadInitialPerfumes();
     </script>
   </body>
 </html>
