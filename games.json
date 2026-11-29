@@ -8,7 +8,8 @@
         "Uncharted 4 (DD4)",
         "Uncharted the lost legacy (DD4)",
         "God of war ragnarok (CD)",
-        "A plage tale: innocence (DD1)"
+        "A plage tale: innocence (DD1)",
+        "test"
       ]
     },
     {
@@ -104,13 +105,20 @@
       "id": "rpg-hacknslash",
       "label": "RPG > Hack'n'slash",
       "type": "main",
-      "games": ["Diablo 3 (PC)", "Diablo 4 (DD2)", "Path of exile (DD2)"]
+      "games": [
+        "Diablo 3 (PC)",
+        "Diablo 4 (DD2)",
+        "Path of exile (DD2)"
+      ]
     },
     {
       "id": "rpg-beat-them-all",
       "label": "RPG > Beat them all",
       "type": "main",
-      "games": ["Devil may cry (CD)", "Bayonetta (DD2)"]
+      "games": [
+        "Devil may cry (CD)",
+        "Bayonetta (DD2)"
+      ]
     },
     {
       "id": "aventure-point-click",
@@ -141,7 +149,11 @@
       "id": "aventure-plateforme",
       "label": "AVENTURE > Plate-forme",
       "type": "main",
-      "games": ["Rayman (CD)", "Cuphead (DD2)", "Crash team racing (DD2)"]
+      "games": [
+        "Rayman (CD)",
+        "Cuphead (DD2)",
+        "Crash team racing (DD2)"
+      ]
     },
     {
       "id": "strategie-tactique",
@@ -159,7 +171,9 @@
       "id": "fps",
       "label": "FPS",
       "type": "main",
-      "games": ["Doom (DD2)"]
+      "games": [
+        "Doom (DD2)"
+      ]
     },
     {
       "id": "inde-autre",
