@@ -1,7 +1,66 @@
 {
   "version": 2,
-  "perfumes": [],
-  "perfumeTypes": [],
+  "exportedAt": "2026-11-29T13:35:27.122Z",
+  "perfumes": [
+    {
+      "id": 1795959032369,
+      "name": "Layton",
+      "brand": "Parfums de Marly",
+      "types": [
+        "Fougere",
+        "Ambre",
+        "Fruite"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Parfums-de-Marly/Layton-39314.htmlPAR",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Layton sent la pomme et la lavande sur un fond de vanille. Une odeur fraîche au départ, puis sucrée et chaude.",
+      "occasion": "Soirée, Rendez-vous, Élégant",
+      "longevity": "long",
+      "rating": null
+    },
+    {
+      "id": 1795959251097,
+      "name": "Tobacco Vanille",
+      "brand": "Tom Ford",
+      "types": [
+        "Gourmand",
+        "Boise",
+        "Epice"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Tom-Ford/Tobacco-Vanille-1825.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Tobacco Vanille sent le tabac sucré et la vanille. Une odeur chaude, dense et gourmande qui tient très longtemps.",
+      "occasion": "Soirée, Grand froid",
+      "longevity": "long",
+      "rating": 4
+    }
+  ],
+  "perfumeTypes": [
+    "Floral",
+    "Ambre",
+    "Boise",
+    "Frais",
+    "Hesperide",
+    "Aromatique",
+    "Fruite",
+    "Aquatique",
+    "Chypre",
+    "Fougere",
+    "Gourmand",
+    "Cuir",
+    "Musque",
+    "Poudre",
+    "Oriental",
+    "Epice"
+  ],
   "uiPreferences": {
     "isFormOpen": true
   }
