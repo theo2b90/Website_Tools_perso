@@ -461,6 +461,19 @@
         resize: vertical;
         min-height: 76px;
       }
+      .details-grid .field[hidden] {
+        display: none;
+      }
+      .dupe-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .dupe-toggle input {
+        width: auto;
+      }
       .details-dialog {
         width: min(560px, calc(100% - 32px));
         max-height: calc(100% - 32px);
@@ -786,6 +799,11 @@
                 <option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option>
               </select>
             </div>
+            <label class="dupe-toggle"><input type="checkbox" id="newIsDupe"> C'est un dupe</label>
+            <div class="field" id="newInspiredByField" hidden>
+              <label class="field-label" for="newInspiredBy">Parfum d'inspiration (facultatif)</label>
+              <input id="newInspiredBy" maxlength="150" placeholder="Nom du parfum et de sa marque">
+            </div>
           </div>
           <div class="type-section">
             <div class="type-row">
@@ -944,6 +962,12 @@
               <option value="1">1 / 5</option><option value="2">2 / 5</option>
               <option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option>
             </select>
+          </div>
+          <label class="dupe-toggle"><input type="checkbox" id="editIsDupe"> C'est un dupe</label>
+          <div class="field" id="editInspiredByField" hidden>
+            <label class="field-label" for="editInspiredBy">Parfum d'inspiration (facultatif)</label>
+            <input id="editInspiredBy" maxlength="150" placeholder="Nom du parfum et de sa marque">
+            <small>Décocher « C'est un dupe » efface cette référence à l'enregistrement.</small>
           </div>
         </div>
         <div class="actions-bar">
@@ -1359,12 +1383,24 @@
 
       function readPerfumeDetails(prefix) {
         const rating = document.getElementById(`${prefix}Rating`).value;
+        const isDupe = document.getElementById(`${prefix}IsDupe`).checked;
         return {
           description: document.getElementById(`${prefix}Description`).value.trim(),
           occasion: document.getElementById(`${prefix}Occasion`).value.trim(),
           longevity: document.getElementById(`${prefix}Longevity`).value,
           rating: rating ? Number(rating) : null,
+          isDupe,
+          inspiredBy: isDupe ? document.getElementById(`${prefix}InspiredBy`).value.trim() : "",
         };
+      }
+
+      function updateDupeField(prefix) {
+        document.getElementById(`${prefix}InspiredByField`).hidden =
+          !document.getElementById(`${prefix}IsDupe`).checked;
+      }
+
+      for (const prefix of ["new", "edit"]) {
+        document.getElementById(`${prefix}IsDupe`).addEventListener("change", () => updateDupeField(prefix));
       }
 
       function editPerfumeDetails(id) {
@@ -1379,6 +1415,9 @@
         document.getElementById("editOccasion").value = perfume.occasion || "";
         document.getElementById("editLongevity").value = perfume.longevity || "";
         document.getElementById("editRating").value = perfume.rating == null ? "" : String(perfume.rating);
+        document.getElementById("editIsDupe").checked = perfume.isDupe === true;
+        document.getElementById("editInspiredBy").value = perfume.inspiredBy || "";
+        updateDupeField("edit");
         document.getElementById("perfumeDetailsDialog").showModal();
       }
 
@@ -1465,9 +1504,11 @@
         nameInput.value = "";
         brandInput.value = "";
         linkInput.value = "";
-        for (const field of ["Description", "Occasion", "Longevity", "Rating"]) {
+        for (const field of ["Description", "Occasion", "Longevity", "Rating", "InspiredBy"]) {
           document.getElementById(`new${field}`).value = "";
         }
+        document.getElementById("newIsDupe").checked = false;
+        updateDupeField("new");
         document
           .querySelectorAll('#seasonOptions input[type="checkbox"]')
           .forEach((input) => {
@@ -1578,6 +1619,7 @@
                                 <div class="meta-item"><span class="meta-label">Types</span><span class="meta-value">${escapeHtml(typesText)}</span></div>
                                 <div class="meta-item"><span class="meta-label">Saisons</span><span class="meta-value">${escapeHtml(seasonsText)}</span></div>
                                 ${perfume.occasion ? `<div class="meta-item"><span class="meta-label">Occasion</span><span class="meta-value">${escapeHtml(perfume.occasion)}</span></div>` : ""}
+                                ${perfume.isDupe === true ? `<div class="meta-item"><span class="meta-label">Dupe</span><span class="meta-value">${perfume.inspiredBy ? `Inspiré de ${escapeHtml(perfume.inspiredBy)}` : "Oui"}</span></div>` : ""}
                                 ${longevity ? `<div class="meta-item"><span class="meta-label">Tenue</span><span class="meta-value">${longevity}</span></div>` : ""}
                                 ${rating ? `<div class="meta-item"><span class="meta-label">Avis</span><span class="meta-value">${rating}</span></div>` : ""}
                             </div>
@@ -1689,6 +1731,8 @@
           (perfume.url == null || typeof perfume.url === "string") &&
           (perfume.description == null || typeof perfume.description === "string") &&
           (perfume.occasion == null || typeof perfume.occasion === "string") &&
+          (perfume.isDupe == null || typeof perfume.isDupe === "boolean") &&
+          (perfume.inspiredBy == null || typeof perfume.inspiredBy === "string") &&
           (perfume.longevity == null || ["", "short", "medium", "long"].includes(perfume.longevity)) &&
           (perfume.rating == null || (Number.isInteger(perfume.rating) && perfume.rating >= 1 && perfume.rating <= 5)) &&
           (perfume.type == null || typeof perfume.type === "string") &&
