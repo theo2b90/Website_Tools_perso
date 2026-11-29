@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-11-29T13:35:27.122Z",
+  "exportedAt": "2026-11-29T13:47:51.302Z",
   "perfumes": [
     {
       "id": 1795959032369,
@@ -20,7 +20,10 @@
       "description": "Layton sent la pomme et la lavande sur un fond de vanille. Une odeur fraîche au départ, puis sucrée et chaude.",
       "occasion": "Soirée, Rendez-vous, Élégant",
       "longevity": "long",
-      "rating": null
+      "rating": null,
+      "type": "",
+      "isDupe": true,
+      "inspiredBy": ""
     },
     {
       "id": 1795959251097,
@@ -40,7 +43,54 @@
       "description": "Tobacco Vanille sent le tabac sucré et la vanille. Une odeur chaude, dense et gourmande qui tient très longtemps.",
       "occasion": "Soirée, Grand froid",
       "longevity": "long",
-      "rating": 4
+      "rating": 4,
+      "type": "",
+      "isDupe": true,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795959854650,
+      "name": "Original musk",
+      "brand": "Khiel",
+      "types": [
+        "Musque",
+        "Floral"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Kiehl-s/Original-Musk-6188.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne",
+        "hiver"
+      ],
+      "description": "Original Musk sent le musc propre avec une touche de fleurs. Une odeur douce et légère, proche de la peau.",
+      "occasion": "Quotidien",
+      "longevity": "medium",
+      "rating": 5,
+      "isDupe": false,
+      "inspiredBy": ""
+    },
+    {
+      "id": 1795960045377,
+      "name": "Sharaf Blend",
+      "brand": "Zimaya",
+      "types": [
+        "Aromatique",
+        "Epice"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Zimaya/Sharaf-Blend-91883.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Sharaf Blend sent la datte, les épices et la vanille. Une odeur sucrée, chaude et un peu liquoreuse, comme un dessert oriental.",
+      "occasion": "Soirée, Grand froid",
+      "longevity": "long",
+      "rating": 5,
+      "isDupe": true,
+      "inspiredBy": "Angel's share"
     }
   ],
   "perfumeTypes": [
