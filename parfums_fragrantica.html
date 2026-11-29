@@ -440,6 +440,11 @@
         line-height: 1.3;
         overflow-wrap: anywhere;
       }
+      .occasion-values {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
       .perfume-description {
         margin: 8px 0 8px 8px;
         color: #425175;
@@ -1056,6 +1061,12 @@
         return season.charAt(0).toUpperCase() + season.slice(1);
       }
 
+      function parseOccasions(occasion) {
+        return typeof occasion === "string"
+          ? occasion.split(",").map((value) => value.trim()).filter(Boolean)
+          : [];
+      }
+
       function normalizePerfume(perfume) {
         let seasons = perfume.seasons;
         if (!Array.isArray(seasons)) {
@@ -1236,11 +1247,7 @@
         const selectedOccasion = occasionFilter.value;
         const occasions = Array.from(
           new Set(
-            perfumes
-              .map((perfume) =>
-                typeof perfume.occasion === "string" ? perfume.occasion.trim() : "",
-              )
-              .filter(Boolean),
+            perfumes.flatMap((perfume) => parseOccasions(perfume.occasion)),
           ),
         ).sort((a, b) => a.localeCompare(b, "fr"));
         occasionFilter.innerHTML =
@@ -1620,8 +1627,7 @@
               perfume.types.includes(selectedTypeFilter));
           const matchesOccasion =
             selectedOccasionFilter === "all" ||
-            (typeof perfume.occasion === "string" &&
-              perfume.occasion.trim() === selectedOccasionFilter);
+            parseOccasions(perfume.occasion).includes(selectedOccasionFilter);
           const matchesLongevity =
             selectedLongevityFilter === "all" ||
             perfume.longevity === selectedLongevityFilter;
@@ -1671,6 +1677,7 @@
               ? LONGEVITY_LABELS[perfume.longevity] : "";
             const rating = Number.isInteger(perfume.rating) && perfume.rating >= 1 && perfume.rating <= 5
               ? `${perfume.rating} / 5` : "";
+            const occasionValues = parseOccasions(perfume.occasion);
             return `
                 <div class="perfume-card">
                     <div class="perfume-card-inner">
@@ -1682,7 +1689,7 @@
                             <div class="perfume-meta-list">
                                 <div class="meta-item"><span class="meta-label">Types</span><span class="meta-value">${escapeHtml(typesText)}</span></div>
                                 <div class="meta-item"><span class="meta-label">Saisons</span><span class="meta-value">${escapeHtml(seasonsText)}</span></div>
-                                ${perfume.occasion ? `<div class="meta-item"><span class="meta-label">Occasion</span><span class="meta-value">${escapeHtml(perfume.occasion)}</span></div>` : ""}
+                                ${occasionValues.length ? `<div class="meta-item"><span class="meta-label">Occasion</span><span class="meta-value occasion-values">${occasionValues.map((occasion) => `<span>${escapeHtml(occasion)}</span>`).join("")}</span></div>` : ""}
                                 ${perfume.isDupe === true ? `<div class="meta-item"><span class="meta-label">Dupe</span><span class="meta-value">${perfume.inspiredBy ? `Inspiré de ${escapeHtml(perfume.inspiredBy)}` : "Oui"}</span></div>` : ""}
                                 ${longevity ? `<div class="meta-item"><span class="meta-label">Tenue</span><span class="meta-value">${longevity}</span></div>` : ""}
                                 ${rating ? `<div class="meta-item"><span class="meta-label">Avis</span><span class="meta-value">${rating}</span></div>` : ""}
