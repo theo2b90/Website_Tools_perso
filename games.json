@@ -35,7 +35,9 @@
         "resident evil 5 (DD3)",
         "resident evil 6 (DD3)",
         "resident evil 7 (DD3)",
-        "resident evil village (DD3)"
+        "resident evil village (DD3)",
+        "dying light 2 (xxxxxxxxxxxxxxx)",
+        "signalis (xxxxxxxxxxxxxxxxxxx)"
       ]
     },
     {
@@ -73,9 +75,6 @@
         "hogwarts Legacy (DD2)",
         "Niear replicant (CD)",
         "Cyberpunk (DD2)",
-        "Mass effect 1 (DD2)",
-        "Mass effect 2 (DD2)",
-        "Mass effect 3 (DD2)",
         "La terre du millieu, l`ombre de la guerre (DD2)",
         "La terre du millieu, l`ombre du mordor (DD2)",
         "Assassin creed origin (DD1)",
@@ -94,6 +93,8 @@
         "BloodBorne (CD)",
         "Seikiro (DD4)",
         "Elden ring (CD)",
+        "Who Long : Fallen Dynasty (xxxxxxxxxxxxxxxxxxx)",
+        "The surge 1 et 2 (xxxxxxxxxxxxxxxxxxx)",
         "Lie of P (DD2)",
         "Mortal shell (DD2)",
         "Lord of the fallen (DD2)"
@@ -103,20 +104,13 @@
       "id": "rpg-hacknslash",
       "label": "RPG > Hack'n'slash",
       "type": "main",
-      "games": [
-        "Diablo 3 (PC)",
-        "Diablo 4 (DD2)",
-        "Path of exile (DD2)"
-      ]
+      "games": ["Diablo 3 (PC)", "Diablo 4 (DD2)", "Path of exile (DD2)"]
     },
     {
       "id": "rpg-beat-them-all",
       "label": "RPG > Beat them all",
       "type": "main",
-      "games": [
-        "Devil may cry (CD)",
-        "Bayonetta (DD2)"
-      ]
+      "games": ["Devil may cry (CD)", "Bayonetta (DD2)"]
     },
     {
       "id": "aventure-point-click",
@@ -147,10 +141,7 @@
       "id": "aventure-plateforme",
       "label": "AVENTURE > Plate-forme",
       "type": "main",
-      "games": [
-        "Rayman (CD)",
-        "Cuphead (DD2)"
-      ]
+      "games": ["Rayman (CD)", "Cuphead (DD2)", "Crash team racing (DD2)"]
     },
     {
       "id": "strategie-tactique",
@@ -168,9 +159,7 @@
       "id": "fps",
       "label": "FPS",
       "type": "main",
-      "games": [
-        "Doom (DD2)"
-      ]
+      "games": ["Doom (DD2)"]
     },
     {
       "id": "inde-autre",
@@ -217,7 +206,8 @@
         "For the king 2 (Console)",
         "Disco Elysium (Console)",
         "CrossCode (Console)",
-        "Goat simulator (Console)"
+        "Goat simulator (Console)",
+        "Chained echoes (xxxxxxxxxxxxxxx)"
       ]
     },
     {

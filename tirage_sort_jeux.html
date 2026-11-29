@@ -164,6 +164,31 @@
                         font-size: 0.9em;
                         color: #2d3436;
                 }
+
+                .github-import {
+                        margin-top: 12px;
+                        font-size: 0.9em;
+                }
+
+                .github-import summary {
+                        cursor: pointer;
+                        font-weight: 600;
+                }
+
+                .github-import p {
+                        margin: 10px 0;
+                        line-height: 1.4;
+                }
+
+                .github-import label {
+                        display: block;
+                        margin-top: 10px;
+                        font-weight: 600;
+                }
+
+                .github-import input {
+                        margin-top: 4px;
+                }
                 
                 .games-grid {
                         display: grid;
@@ -326,6 +351,21 @@
                                 <button class="btn-secondary" id="exportJsonBtn" type="button">Exporter JSON</button>
                                 <button class="btn-secondary" id="resetLocalBtn" type="button">Recharger depuis fichier</button>
                         </div>
+                        <details class="github-import">
+                                <summary>Importer et remplacer games.json sur GitHub</summary>
+                                <p>Le fichier sera remplacé sur la branche indiquée. Utilise un jeton GitHub limité à ce dépôt avec l'autorisation Contents en lecture et écriture. Le jeton n'est pas enregistré.</p>
+                                <label for="importFile">Fichier JSON à importer</label>
+                                <input class="search-input" id="importFile" type="file" accept=".json,application/json">
+                                <label for="githubRepository">Dépôt GitHub (propriétaire/dépôt)</label>
+                                <input class="search-input" id="githubRepository" placeholder="utilisateur/mon-depot" autocomplete="off">
+                                <label for="githubBranch">Branche contenant games.json</label>
+                                <input class="search-input" id="githubBranch" placeholder="main" autocomplete="off">
+                                <label for="githubToken">Jeton personnel GitHub</label>
+                                <input class="search-input" id="githubToken" type="password" autocomplete="off">
+                                <div class="manage-actions">
+                                        <button class="btn-warn" id="importJsonBtn" type="button">Remplacer sur GitHub</button>
+                                </div>
+                        </details>
                         <div class="manage-status" id="manageStatus"></div>
                 </div>
                 <div class="games-grid" id="gamesContainer"></div>
@@ -352,6 +392,31 @@ function normalizeGames(list, genre) {
 
 function isValidModel(model) {
         return !!model && Array.isArray(model.categories);
+}
+
+function isValidImport(model) {
+        if (!isValidModel(model) || model.categories.length === 0) {
+                return false;
+        }
+
+        const ids = new Set();
+        return model.categories.every(category => {
+                if (!category || typeof category.id !== 'string' || !category.id.trim() ||
+                    ids.has(category.id) || typeof category.label !== 'string' || !category.label.trim() ||
+                    !['main', 'indie', 'completed'].includes(category.type) ||
+                    !Array.isArray(category.games) ||
+                    !category.games.every(name => typeof name === 'string' && name.trim())) {
+                        return false;
+                }
+                ids.add(category.id);
+                return true;
+        });
+}
+
+function escapeHtml(text) {
+        return text.replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
 }
 
 function buildGamesFromModel() {
@@ -490,7 +555,7 @@ function updateManageGamesList() {
         manageDatalist.innerHTML = category.games
                 .slice()
                 .sort((a, b) => a.localeCompare(b, 'fr'))
-                .map(name => `<option value="${name.replace(/"/g, '&quot;')}"></option>`)
+                .map(name => `<option value="${escapeHtml(name)}"></option>`)
                 .join('');
 }
 
@@ -507,7 +572,7 @@ function initManagePanel() {
 
         const previousValue = select.value;
         select.innerHTML = dataModel.categories
-                .map(category => `<option value="${category.id}">${category.label}</option>`)
+                .map(category => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`)
                 .join('');
 
         if (previousValue && getCategoryById(previousValue)) {
@@ -621,6 +686,100 @@ function exportCurrentJson() {
         showManageStatus('Export JSON téléchargé.', false);
 }
 
+async function importJsonToGithub() {
+        const fileInput = document.getElementById('importFile');
+        const repository = document.getElementById('githubRepository').value.trim();
+        const branch = document.getElementById('githubBranch').value.trim();
+        const tokenInput = document.getElementById('githubToken');
+        const token = tokenInput.value.trim();
+        const button = document.getElementById('importJsonBtn');
+        const file = fileInput.files[0];
+        const repositoryParts = repository.split('/');
+
+        if (!file || repositoryParts.length !== 2 ||
+            !repositoryParts.every(part => /^[a-zA-Z0-9_.-]+$/.test(part)) ||
+            !branch || !token) {
+                showManageStatus('Choisis un fichier et renseigne le dépôt, la branche et le jeton GitHub.', true);
+                return;
+        }
+
+        button.disabled = true;
+        try {
+                const content = await file.text();
+                let model;
+                try {
+                        model = JSON.parse(content);
+                } catch (error) {
+                        throw new Error('Le fichier sélectionné ne contient pas de JSON valide.');
+                }
+                if (!isValidImport(model)) {
+                        throw new Error('Format invalide : vérifie les catégories, leurs identifiants, types et listes de jeux.');
+                }
+
+                if (!confirm(`Remplacer games.json dans ${repository}, branche ${branch} ? Cette action crée un commit et remplace aussi la bibliothèque de ce navigateur.`)) {
+                        return;
+                }
+
+                tokenInput.value = '';
+                showManageStatus('Publication sur GitHub en cours...', false);
+                const apiUrl = `https://api.github.com/repos/${repositoryParts.map(encodeURIComponent).join('/')}/contents/games.json`;
+                const headers = {
+                        'Accept': 'application/vnd.github+json',
+                        'Authorization': `Bearer ${token}`,
+                        'X-GitHub-Api-Version': '2022-11-28'
+                };
+                const currentResponse = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+                if (!currentResponse.ok) {
+                        throw new Error(`Impossible de lire games.json sur cette branche (GitHub HTTP ${currentResponse.status}). Vérifie le dépôt, la branche et les droits du jeton.`);
+                }
+                const currentFile = await currentResponse.json();
+                if (currentFile.type !== 'file' || typeof currentFile.sha !== 'string') {
+                        throw new Error('games.json ne correspond pas à un fichier GitHub valide.');
+                }
+
+                const bytes = new TextEncoder().encode(content);
+                let binary = '';
+                for (const byte of bytes) {
+                        binary += String.fromCharCode(byte);
+                }
+                const response = await fetch(apiUrl, {
+                        method: 'PUT',
+                        headers: { ...headers, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                                message: 'Remplacer games.json',
+                                content: btoa(binary),
+                                sha: currentFile.sha,
+                                branch
+                        })
+                });
+                if (!response.ok) {
+                        throw new Error(`Échec de la publication sur GitHub (HTTP ${response.status}). Vérifie les droits du jeton et la protection de la branche.`);
+                }
+
+                dataModel = model;
+                refreshAllFromModel();
+                flipped = false;
+                showEmptyCards();
+                const drawBtn = document.getElementById('drawBtn');
+                drawBtn.disabled = false;
+                drawBtn.textContent = 'Tirer 4 Jeux';
+                try {
+                        saveLocalModel();
+                } catch (error) {
+                        console.error(error);
+                        showManageStatus('Fichier publié sur GitHub, mais impossible de sauvegarder la bibliothèque dans ce navigateur.', true);
+                        return;
+                }
+                fileInput.value = '';
+                showManageStatus('Fichier publié sur GitHub. Le déploiement peut prendre quelques minutes.', false);
+        } catch (error) {
+                console.error(error);
+                showManageStatus(error.message || 'Échec de l’import JSON.', true);
+        } finally {
+                button.disabled = false;
+        }
+}
+
 async function resetFromFile() {
         localStorage.removeItem(LOCAL_STORAGE_KEY);
         const loaded = await loadGamesData();
@@ -634,6 +793,7 @@ function bindManageActions() {
         const deleteBtn = document.getElementById('deleteGameBtn');
         const moveBtn = document.getElementById('markCompletedBtn');
         const exportBtn = document.getElementById('exportJsonBtn');
+        const importBtn = document.getElementById('importJsonBtn');
         const resetBtn = document.getElementById('resetLocalBtn');
 
         if (addBtn) {
@@ -647,6 +807,9 @@ function bindManageActions() {
         }
         if (exportBtn) {
                 exportBtn.onclick = exportCurrentJson;
+        }
+        if (importBtn) {
+                importBtn.onclick = importJsonToGithub;
         }
         if (resetBtn) {
                 resetBtn.onclick = resetFromFile;
@@ -716,9 +879,9 @@ function drawGames() {
                                 const back = card.querySelector('.flip-card-back');
                                 back.className = 'flip-card-back ' + colors[i];
                                 back.innerHTML = `
-                                        <div>${selected[i].name}</div>
+                                        <div>${escapeHtml(selected[i].name)}</div>
                                         <div style="font-size:0.9em;font-weight:normal;margin-top:6px;">
-                                                <em>${selected[i].genre}${selected[i].subGenre ? ' - ' + selected[i].subGenre : ''}</em>
+                                                <em>${escapeHtml(selected[i].genre)}${selected[i].subGenre ? ' - ' + escapeHtml(selected[i].subGenre) : ''}</em>
                                         </div>
                                 `;
                         }
@@ -730,7 +893,7 @@ function drawGames() {
                         const back = indieCard.querySelector('.flip-card-back');
                         back.className = 'flip-card-back indie';
                         back.innerHTML = `
-                                <div>${indieSelected.name}</div>
+                                <div>${escapeHtml(indieSelected.name)}</div>
                                 <div style="font-size:0.9em;font-weight:normal;margin-top:6px;">
                                         <em>Inde ; autre</em>
                                 </div>
@@ -765,12 +928,12 @@ async function initApp() {
         }
 
         showEmptyCards();
+        bindManageActions();
         const loaded = await loadGamesData();
         if (!loaded) {
                 return;
         }
 
-        bindManageActions();
         if (drawBtn) {
                 drawBtn.disabled = false;
                 drawBtn.textContent = 'Tirer 4 Jeux';
