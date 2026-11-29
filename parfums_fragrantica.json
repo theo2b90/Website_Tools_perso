@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-11-29T14:04:14.537Z",
+  "exportedAt": "2026-11-29T14:21:40.262Z",
   "perfumes": [
     {
       "id": 1795959032369,
@@ -69,7 +69,8 @@
       "longevity": "medium",
       "rating": 5,
       "isDupe": false,
-      "inspiredBy": ""
+      "inspiredBy": "",
+      "type": ""
     },
     {
       "id": 1795960045377,
@@ -90,7 +91,8 @@
       "longevity": "long",
       "rating": 5,
       "isDupe": true,
-      "inspiredBy": "Angel's share"
+      "inspiredBy": "Angel's share",
+      "type": ""
     },
     {
       "id": 1795960218889,
@@ -112,7 +114,8 @@
       "longevity": "long",
       "rating": null,
       "isDupe": true,
-      "inspiredBy": "Angels' Share Paradis"
+      "inspiredBy": "Angels' Share Paradis",
+      "type": ""
     },
     {
       "id": 1795960657374,
@@ -134,7 +137,8 @@
       "longevity": "medium",
       "rating": 3,
       "isDupe": true,
-      "inspiredBy": "Atomic Rose"
+      "inspiredBy": "Atomic Rose",
+      "type": ""
     },
     {
       "id": 1795960781986,
@@ -156,7 +160,8 @@
       "longevity": "long",
       "rating": 4,
       "isDupe": true,
-      "inspiredBy": "Paragon d'Initio"
+      "inspiredBy": "Paragon d'Initio",
+      "type": ""
     },
     {
       "id": 1795960921095,
@@ -178,7 +183,8 @@
       "longevity": "medium",
       "rating": 3,
       "isDupe": false,
-      "inspiredBy": ""
+      "inspiredBy": "",
+      "type": ""
     },
     {
       "id": 1795961041482,
@@ -200,7 +206,146 @@
       "longevity": "medium",
       "rating": 4,
       "isDupe": true,
-      "inspiredBy": ""
+      "inspiredBy": "",
+      "type": ""
+    },
+    {
+      "id": 1795961215861,
+      "name": "Club de Nuit Intense Man",
+      "brand": "Armaf",
+      "types": [
+        "Boise",
+        "Epice"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Armaf/Club-de-Nuit-Intense-Man-34696.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne"
+      ],
+      "description": "Club de Nuit Intense Man sent le citron et l'ananas sur un fond de bois fumé. Une odeur fruitée, fumée et très puissante.",
+      "occasion": "Soirée, Sorties",
+      "longevity": "medium",
+      "rating": 2,
+      "isDupe": true,
+      "inspiredBy": "Aventus",
+      "type": ""
+    },
+    {
+      "id": 1795961364316,
+      "name": "Royal blend",
+      "brand": "French  Avenue",
+      "types": [
+        "Gourmand",
+        "Epice",
+        "Oriental"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/French-Avenue/Royal-Blend-94022.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Royal Blend sent le cognac, la cannelle et la vanille. Une odeur sucrée, chaude et liquoreuse, comme une pâtisserie au cognac.",
+      "occasion": "Soirée, Rendez-vous",
+      "longevity": "long",
+      "rating": 5,
+      "isDupe": true,
+      "inspiredBy": "Angel's share",
+      "type": ""
+    },
+    {
+      "id": 1795961591661,
+      "name": "Royal blend bourbon",
+      "brand": "French Avenue",
+      "types": [
+        "Boise",
+        "Epice",
+        "Aromatique"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/French-Avenue/Royal-Blend-Bourbon-103478.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Royal Blend Bourbon sent la cannelle, le whisky et le bois de chêne. Une odeur épicée et boisée, avec une touche fraîche de menthe et de lavande.",
+      "occasion": "Quotidien, Soirée",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Interprétation Kilian",
+      "type": ""
+    },
+    {
+      "id": 1795961756068,
+      "name": "Royal blend vintage",
+      "brand": "French Avenue",
+      "types": [
+        "Fougere",
+        "Oriental",
+        "Tabac"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/French-Avenue/Royal-Blend-Vintage-103479.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Royal Blend Vintage sent la prune, l'alcool et le tabac sur un fond de vanille. Une odeur fruitée, liquoreuse et un peu fumée, à l'ancienne.",
+      "occasion": "Soirée, Occasions spéciales",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Old Fashioned de Kilian",
+      "type": ""
+    },
+    {
+      "id": 1795961893082,
+      "name": "Royal Blend Séquoia",
+      "brand": "French Avenue",
+      "types": [
+        "Fruite",
+        "Gourmand",
+        "Oriental"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/French-Avenue/Royal-Blend-Sequoia-109710.html",
+      "searching": false,
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "description": "Royal Blend Séquoia sent la framboise et le cognac sur un fond de praliné. Une odeur sucrée, fruitée et liquoreuse.",
+      "occasion": "Soirée, Rendez-vous",
+      "longevity": "long",
+      "rating": null,
+      "isDupe": true,
+      "inspiredBy": "Angels' Share Paradis",
+      "type": ""
+    },
+    {
+      "id": 1795962064386,
+      "name": "Blue Seduction",
+      "brand": "Antonio Banderas",
+      "types": [
+        "Aquatique",
+        "Boise",
+        "Frais"
+      ],
+      "url": "https://www.fragrantica.fr/parfum/Antonio-Banderas/Blue-Seduction-1088.html",
+      "searching": false,
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "description": "Blue Seduction sent le melon, la menthe et l'air marin sur un fond légèrement sucré. Une odeur fraîche, propre et facile à porter.",
+      "occasion": "Quotidien, Bureau",
+      "longevity": "short",
+      "rating": 4,
+      "isDupe": false,
+      "inspiredBy": "",
+      "type": ""
     }
   ],
   "perfumeTypes": [
@@ -219,7 +364,8 @@
     "Musque",
     "Poudre",
     "Oriental",
-    "Epice"
+    "Epice",
+    "Tabac"
   ],
   "uiPreferences": {
     "isFormOpen": true
